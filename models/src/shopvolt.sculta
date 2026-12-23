@@ -1,0 +1,8 @@
+# A shopping bag with a lightning bolt
+def rect(x, y) = [(-x, -y), (x, -y), (x, y), (-x, y)]
+_out = loft([(0, rect(0.95, 0.42)), (2.3, rect(1.12, 0.5))])
+_in = loft([(0.08, rect(0.88, 0.36)), (2.4, rect(1.06, 0.44))])
+bag = _out | cut(_in) | mat("bone", color=(0.93, 0.9, 0.85), roughness=0.55)
+handle_front = arc_tube(center=(0, -0.463, 2.2), rx=0.48, rz=0.72, start=0, end=180, r=0.032) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)
+handle_back = arc_tube(center=(0, 0.463, 2.2), rx=0.48, rz=0.72, start=0, end=180, r=0.032) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)
+bolt = extrude2d([(0.12, 0.8), (-0.5, -0.1), (-0.06, -0.1), (-0.2, -0.8), (0.5, 0.16), (0.06, 0.16), (0.36, 0.8)], 0, 0.16) | bevel(top_rim, 0.03) | rot(92, 0, 0) | move(0, -0.44, 1.12) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)

@@ -15,7 +15,7 @@
       }
     }
   }, { rootMargin: '-45% 0px -50%' });
-  navLinks.forEach((a) => navObserver.observe(document.querySelector(a.hash)));
+  document.querySelectorAll('main > section[id]').forEach((el) => navObserver.observe(el));
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -142,12 +142,35 @@
     agent.ty = 80 + Math.random() * (innerHeight - 180);
   }
 
+  // The visitor joins the crew: a "You" tag follows the pointer, and a click calls the nearest agents over.
+  if (matchMedia('(hover: hover)').matches) {
+    const you = document.createElement('div');
+    you.className = 'agent you';
+    you.innerHTML = '<svg></svg><span>You</span>';
+    layer.append(you);
+    addEventListener('pointermove', (e) => {
+      you.classList.add('here');
+      you.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => you.classList.remove('here'));
+  }
+  addEventListener('click', (e) => {
+    if (mode !== 'live' || !e.clientX || e.target.closest('a, button, canvas')) return;
+    const near = (a) => Math.hypot(a.x - e.clientX, a.y - e.clientY);
+    agents.filter((a) => !a.job).sort((a, b) => near(a) - near(b)).slice(0, 5).forEach((a, i) => {
+      a.tx = e.clientX + Math.cos(i * 1.26) * 80 - 25;
+      a.ty = e.clientY + Math.sin(i * 1.26) * 55 - 10;
+      a.wait = 2200;
+    });
+  });
+
   function frame(now) {
     if (mode !== 'live') return;
     const dt = Math.min(now - last, 50);
     last = now;
     assign();
     agents.forEach((a, i) => {
+      a.el.classList.toggle('idle', !a.job);
       if (a.job) work(a, dt); else wander(a, dt, i);
       const k = 1 - Math.exp(-dt / (a.job ? 90 : 420));
       a.x += (a.tx - a.x) * k;

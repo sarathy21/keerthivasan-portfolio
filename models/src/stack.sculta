@@ -1,0 +1,23 @@
+# The full stack as four plates. Part names are used by scene.js to pull them apart.
+def plate(z) = box(4, 3, 0.22, at=(0, 0, z)) | bevel(vertical, 0.22, segs=4) | bevel(top_rim, 0.03)
+
+# 1. Deployment: a base with cooling slots and feet
+deploy = plate(0) | cut(box(0.12, 1.7, 1), at=[(-1.2 + i * 0.3, 0, 0) for i in range(9)]) | mat("graphite", color=(0.13, 0.13, 0.16), metallic=0.5, roughness=0.45)
+deploy_feet = cyl(0.2, 0.16, segs=24) | array(2, (3.2, 0, 0)) | array(2, (0, 2.2, 0)) | move(-1.6, -1.1, -0.18) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)
+
+# 2. Database: three drums of stacked discs
+database = plate(0.62) | mat("graphite", color=(0.13, 0.13, 0.16), metallic=0.5, roughness=0.45)
+database_discs = [cyl(0.46, 0.075, segs=40, at=(x, 0, 0.775 + 0.095 * k)) | bevel(top_rim, 0.015) for (x, k) in [(-1.25,0),(-1.25,1),(-1.25,2),(0,0),(0,1),(1.25,0),(1.25,1),(1.25,2)]] | mat("bone", color=(0.93, 0.9, 0.85), roughness=0.5)
+
+# 3. Backend: a board with a hexagonal core (Node.js) and routes running from it
+backend = plate(1.4) | mat("graphite", color=(0.13, 0.13, 0.16), metallic=0.5, roughness=0.45)
+backend_core = cyl(0.62, 0.26, segs=6, at=(0, 0, 1.63)) | bevel(top_rim, 0.04) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)
+backend_routes = [box(0.85, 0.07, 0.06, at=(s * 1.15, y, 1.535)) for (s, y) in [(-1,0.3),(-1,0),(-1,-0.3),(1,0.3),(1,0),(1,-0.3)]] + [box(0.3, 0.2, 0.14, at=(s * 1.66, y, 1.57)) for (s, y) in [(-1,0.3),(-1,0),(-1,-0.3),(1,0.3),(1,0),(1,-0.3)]] | mat("bone", color=(0.93, 0.9, 0.85), roughness=0.5)
+
+# 4. Frontend: a browser window
+frontend = plate(2.1) | mat("bone", color=(0.93, 0.9, 0.85), roughness=0.5)
+frontend_bar = box(3.6, 0.34, 0.07, at=(0, 1.13, 2.235)) | bevel(vertical, 0.08, segs=3) | mat("graphite", color=(0.13, 0.13, 0.16), metallic=0.3, roughness=0.5)
+frontend_dots = cyl(0.06, 0.05, segs=20, at=[(-1.6, 1.13, 2.285), (-1.4, 1.13, 2.285), (-1.2, 1.13, 2.285)]) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)
+frontend_hero = box(1.7, 1.75, 0.09, at=(-0.95, -0.12, 2.245)) | bevel(vertical, 0.08, segs=3) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)
+frontend_text = [box(w, 0.13, 0.06, at=(0.2 + w / 2, y, 2.23)) for (w, y) in [(1.5, 0.65), (1.2, 0.38), (1.4, 0.11), (0.7, -0.16)]] | mat("graphite", color=(0.13, 0.13, 0.16), metallic=0.3, roughness=0.5)
+frontend_button = box(0.8, 0.32, 0.1, at=(0.6, -0.72, 2.25)) | bevel(vertical, 0.08, segs=3) | mat("ember", color=(1.0, 0.29, 0.11), roughness=0.4)
