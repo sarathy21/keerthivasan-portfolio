@@ -12,6 +12,7 @@
 <meta property="og:description" content="MCA student and web developer working with React, Next.js and Node.js.">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/portrait-hero.webp" as="image" fetchpriority="high">
+<script>try { document.documentElement.dataset.theme = localStorage.theme === 'light' ? 'light' : 'dark'; } catch {}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,6 +25,7 @@
   <a href="#stack">Stack</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
+  <button id="theme" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z"/></svg></button>
 </nav>
 
 <main id="main">
@@ -55,6 +57,7 @@
     <div class="projects">
       <article class="project">
         <figure class="piece" data-build>
+          <div class="tile" aria-hidden="true">01</div>
           <canvas data-model="models/shopvolt.glb" role="img" aria-label="3D model of a shopping bag with a red lightning bolt"></canvas>
           <figcaption>Drag to spin</figcaption>
         </figure>
@@ -68,6 +71,7 @@
       </article>
       <article class="project flip">
         <figure class="piece" data-build>
+          <div class="tile" aria-hidden="true">02</div>
           <canvas data-model="models/mern.glb" role="img" aria-label="3D model of four blocks lettered M, E, R and N"></canvas>
           <figcaption>Drag to spin</figcaption>
         </figure>
@@ -159,7 +163,7 @@
   </section>
 </main>
 
-<footer class="wrap foot"><span>© 2026 Keerthivasan R</span><span>Developed by <a href="https://sarathy.me" target="_blank" rel="noopener">sarathy.me</a></span></footer>
+<footer class="wrap foot"><span>© 2026 Keerthivasan R</span><a href="#home">Back to top</a><span>Developed by <a href="https://sarathy.me" target="_blank" rel="noopener">sarathy.me</a></span></footer>
 
 <div class="bar mono" id="bar" hidden>
   <span id="status" role="status"></span>

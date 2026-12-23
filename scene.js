@@ -1,5 +1,5 @@
 // Small WebGL2 viewer for the Sculta models in /models. No library.
-// If WebGL or a model is unavailable, its figure is hidden and the text stands alone.
+// If WebGL or a model is unavailable, a project shows its number tile and the stack shows its text alone.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -137,11 +137,11 @@
       wake();
     }).observe(canvas);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(canvas);
-    canvas.addEventListener('webglcontextlost', () => { canvas.closest('figure').hidden = true; });
+    canvas.addEventListener('webglcontextlost', () => fail(canvas)('3D context lost'));
     return wake;
   }
 
-  const fail = (canvas) => (err) => { console.warn(err); canvas.closest('figure').hidden = true; };
+  const fail = (canvas) => (err) => { console.warn(err); const f = canvas.closest('figure'); if (f.matches('.piece')) f.classList.add('flat'); else f.hidden = true; };
 
   // Projects: parts fly together once the piece is revealed, then you can drag to spin it.
   const APART = {
@@ -246,4 +246,18 @@
     catch { copy.textContent = 'Copy failed'; }
     setTimeout(() => { copy.textContent = 'Copy email'; }, 2000);
   });
+
+  // Light / dark switch. Dark is the default; the choice is remembered (set early in index.html).
+  const page = document.documentElement;
+  const theme = document.getElementById('theme');
+  const paint = () => {
+    theme.setAttribute('aria-pressed', page.dataset.theme === 'light');
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--bg').trim();
+  };
+  theme.addEventListener('click', () => {
+    page.dataset.theme = page.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.theme = page.dataset.theme; } catch {}
+    paint();
+  });
+  paint();
 })();
